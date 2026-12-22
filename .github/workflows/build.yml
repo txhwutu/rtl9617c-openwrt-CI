@@ -23,6 +23,7 @@ on:
         type: choice
         options:
           - lyq1996/rtl9617c-openwrt
+          - txhwutu/rtl9617c-openwrt
           - crysister/rtl9617c-immortalwrt
       all_devices:
         description: "☑ 编译全部机型（勾选后忽略下方单机型选择；默认勾选）"
@@ -93,7 +94,7 @@ on:
           - none
           - common
           - all
-          - "luci-app-openclash luci-app-tailscale"
+          - "luci-app-openclash luci-app-tailscale-community"
       scope:
         description: "构建范围（toolchain-only 仅预热缓存）"
         required: true
