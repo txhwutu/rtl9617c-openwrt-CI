@@ -221,7 +221,7 @@ PLUGINS="
 luci-app-openclash|https://github.com/vernesong/OpenClash|master|luci-app-openclash
 luci-app-mosdns|https://github.com/sbwml/luci-app-mosdns|v5|luci-app-mosdns
 luci-app-smartdns|https://github.com/pymumu/luci-app-smartdns|master|
-luci-app-tailscale|https://github.com/asvow/luci-app-tailscale|main|
+luci-app-tailscale-community|https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community|master|
 luci-app-openlist2|https://github.com/sbwml/luci-app-openlist2|main|luci-app-openlist2
 luci-app-lucky|https://github.com/sirpdboy/luci-app-lucky|main|luci-app-lucky
 luci-app-owq-wol|https://github.com/isalikai/luci-app-owq-wol|main|
