@@ -264,6 +264,21 @@ add_plugin() {
   inject_luci_pkg "$src" "$name"
 }
 
+# ---- 4.4.1 PT1500-H01: tailscale 前端强制用作者仓库（v4.6.0；luci feed 副本滞后）----
+case " $MODE " in
+  *" luci-app-tailscale-community "*)
+    ts_tmp="$(mktemp -d)/ts"
+    if clone "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community" "$ts_tmp" "master"; then
+      rm -rf "feeds/luci/applications/luci-app-tailscale-community" "package/feeds/luci/luci-app-tailscale-community"
+      mkdir -p feeds/luci/extra package/feeds/luci
+      cp -r "$ts_tmp" "feeds/luci/extra/luci-app-tailscale-community"
+      ln -sfn "../../../feeds/luci/extra/luci-app-tailscale-community" "package/feeds/luci/luci-app-tailscale-community"
+      echo "[OK] luci-app-tailscale-community -> 作者仓库最新 (覆盖 luci feed 滞后副本)"
+    else
+      echo "::warning::tailscale 作者仓库拉取失败，沿用 luci feed 副本"
+    fi
+    ;;
+esac
 while IFS='|' read -r name url br sub; do
   [ -z "$name" ] && continue
   case " $ENABLED " in
