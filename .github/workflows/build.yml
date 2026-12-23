@@ -95,6 +95,7 @@ on:
           - common
           - all
           - "luci-app-openclash luci-app-tailscale-community"
+          - luci-app-openclash
       scope:
         description: "构建范围（toolchain-only 仅预热缓存）"
         required: true
