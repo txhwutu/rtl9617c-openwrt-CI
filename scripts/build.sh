@@ -31,4 +31,5 @@ bash "$ROOT/scripts/defconfig.sh" "$SRC"
 make -j"$(nproc)" download || make -j1 download
 make -j"$(nproc)" || make -j1 V=s
 
-echo "完成: $SRC/bin/targets/rtl9617c/generic"
+TGT_DIR=$(ls "$SRC/target/linux" 2>/dev/null | grep -Ex 'taurus|rtl9617c' | head -1 || true)
+echo "完成: $SRC/bin/targets/${TGT_DIR:-taurus}/generic"
