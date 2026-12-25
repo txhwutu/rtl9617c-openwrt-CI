@@ -37,9 +37,12 @@ case "$MODE" in
     ;;
 esac
 
-# Keep exactly one device profile selected
+# Keep exactly one device profile selected（target 符号随上游改名，动态取）
+TGT_DIR=$(ls "$SRC/target/linux" 2>/dev/null | grep -Ex 'taurus|rtl9617c' | head -1 || true)
+[ -n "$TGT_DIR" ] || TGT_DIR=taurus
+sed -i "/^CONFIG_TARGET_${TGT_DIR}_generic_DEVICE_.*=/d" "$SRC/.config"
 sed -i '/^CONFIG_TARGET_rtl9617c_generic_DEVICE_.*=/d' "$SRC/.config"
-echo "CONFIG_TARGET_rtl9617c_generic_DEVICE_${PROFILE}=y" >> "$SRC/.config"
+echo "CONFIG_TARGET_${TGT_DIR}_generic_DEVICE_${PROFILE}=y" >> "$SRC/.config"
 
 # Extra patches: relative paths under patches/ mirror the upstream source tree
 if [ -d "$ROOT/patches" ]; then
