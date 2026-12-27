@@ -134,8 +134,9 @@ chmod +x files/etc/uci-defaults/98-luci-lang-cn
 echo "✅ uci-defaults LuCI 默认语言 -> zh_cn"
 
 # ---- 4. 默认主题 XxStyle（97-luci-theme-default）----
-DEF_THEME_NAME='XxStyle'
-DEF_THEME_BASE='/luci-static/xxstyle'
+DEF_THEME_NAME='Bootstrap'
+DEF_THEME_BASE='/luci-static/bootstrap'
+DEF_THEME_DIR='bootstrap'
 cat > files/etc/uci-defaults/97-luci-theme-default <<'EOF'
 #!/bin/sh
 # 默认主题兜底 / 失效主题回退（由 diy-part2.sh 按固件实际主题生成）
@@ -166,6 +167,7 @@ for name in $(uci -q show luci.themes 2>/dev/null | sed -n 's/^luci\.themes\.\([
 done
 
 if [ "$need_default" = 1 ]; then
+  [ -d "/www/luci-static/__DEF_THEME_DIR__" ] || exit 0
   uci -q set luci.themes.__DEF_THEME_NAME__=__DEF_THEME_BASE__
   uci -q set luci.main.mediaurlbase=__DEF_THEME_BASE__
   changed=1
@@ -173,7 +175,7 @@ fi
 [ "$changed" = 1 ] && uci -q commit luci
 exit 0
 EOF
-sed -i "s|__DEF_THEME_NAME__|${DEF_THEME_NAME}|g; s|__DEF_THEME_BASE__|${DEF_THEME_BASE}|g" files/etc/uci-defaults/97-luci-theme-default
+sed -i "s|__DEF_THEME_NAME__|${DEF_THEME_NAME}|g; s|__DEF_THEME_BASE__|${DEF_THEME_BASE}|g; s|__DEF_THEME_DIR__|${DEF_THEME_DIR}|g" files/etc/uci-defaults/97-luci-theme-default
 chmod +x files/etc/uci-defaults/97-luci-theme-default
 echo "✅ uci-defaults 默认主题兜底 -> $DEF_THEME_NAME ($DEF_THEME_BASE)"
 
